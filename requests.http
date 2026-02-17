@@ -1,0 +1,35 @@
+@host = http://localhost:5151
+
+### Public endpoint (no auth)
+GET {{host}}/api/data/public
+Accept: application/json
+
+###
+
+### Register a new user
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "P@ssw0rd!",
+  "role": "Admin"
+}
+
+###
+
+### Login to obtain JWT
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "P@ssw0rd!"
+}
+
+###
+
+GET {{host}}/api/data/secure-data
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc3MTMyODk4Nn0.MC2AEBHwx706n4uZ2Fy51QGWZlBeAog5i3B1Wj1FnNo
+Accept: application/json
+
